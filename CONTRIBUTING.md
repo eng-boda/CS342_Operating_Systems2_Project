@@ -3,9 +3,8 @@
 ## Code organization
 
 - Model classes belong in app.model.
-- Pathfinding algorithms belong in app.sequential.
-- Parallel execution belongs in app.parallel.
-- Experiments belong in app.experiment.
+- Parallel execution belongs in app.concurrency.
+- GUI belong in app.gui.
 
 ## Naming conventions
 
@@ -15,7 +14,7 @@
 ## Testing
 
 - Add unit tests for new functionality.
-- Run `mvn test` before submitting changes.
+- Run `make run`.
 
 ## Git
 
