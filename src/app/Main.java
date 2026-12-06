@@ -1,10 +1,10 @@
 package app;
 
-import app.algorithms.algo;
+import app.algorithms.*;
 
 public class Main{
     public static void main(String[] args){
-        algo.myfun();
+        System.out.println("hello");
     }
 }
 
