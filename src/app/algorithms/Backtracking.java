@@ -1,8 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class Backtracking {
-
+public class Backtracking{
     boolean[] r = new boolean[10];
     boolean[] c = new boolean[10];
     boolean[] d1 = new boolean[20];
@@ -10,13 +9,21 @@ public class Backtracking {
     List<String> v;
     List<List<String>> ans;
 
-    public void backtrack(int n , int column) {
+    public void backtrack(int n , int column){
+
         if(column >= n) {
             ans.add(new ArrayList<>(v));
             return;
         }
+
         for(int i=0;i<n;i++) {
-            if(!r[i] && !c[column] && !d1[i+column] && !d2[i-column+n-1]) {
+
+            if(
+                !r[i] 
+                && !c[column] 
+                && !d1[i+column] 
+                && !d2[i-column+n-1]
+            ){
                 r[i] = c[column] = d1[i+column] = d2[i-column+n-1] = true;
                 char[] row = v.get(i).toCharArray();
                 row[column] = 'Q';
@@ -26,8 +33,9 @@ public class Backtracking {
                 row[column] = '.';
                 v.set(i, new String(row));
             }
+
         }
-    }
+    }//backtrack()
 
     public List<List<String>> solveNQueens(int n) {
         ans = new ArrayList<>();
@@ -41,5 +49,6 @@ public class Backtracking {
         d2 = new boolean[2*n-1];
         backtrack(n , 0);
         return ans;
-    }
-}
+    }//solveNQueens()
+
+}//class Backtracking
